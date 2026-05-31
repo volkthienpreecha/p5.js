@@ -542,8 +542,11 @@ p5.prototype.strokeJoin = function(join) {
  * Sets the width of the stroke used for points, lines, and the outlines of
  * shapes.
  *
- * Note: `strokeWeight()` is affected by transformations, especially calls to
- * <a href="#/p5/scale">scale()</a>.
+ * Note: In 2D mode, `strokeWeight()` is affected by transformations,
+ * especially calls to <a href="#/p5/scale">scale()</a>. In WebGL and WebGPU
+ * modes, transformations affect the geometry being drawn but don't change the
+ * stroke width. Call `strokeWeight()` with the final width you want for those
+ * renderers.
  *
  * @method strokeWeight
  * @param  {Number} weight the weight of the stroke (in pixels).
